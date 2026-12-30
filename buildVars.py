@@ -1,7 +1,7 @@
 # Build customizations
 # Change this file instead of sconstruct or manifest files, whenever possible.
 
-from site_scons.site_tools.NVDATool.typings import AddonInfo, BrailleTables, SymbolDictionaries
+from site_scons.site_tools.NVDATool.typings import AddonInfo, BrailleTables, SpeechDictionaries, SymbolDictionaries
 
 # Since some strings in `addon_info` are translatable,
 # we need to include them in the .po files.
@@ -21,14 +21,16 @@ addon_info = AddonInfo(
 	addon_summary=_("KakaoTalk Accessibility Enhancements"),
 	# Add-on description
 	# Translators: Long description to be shown for this add-on on add-on information from add-on store
-	addon_description=_("""Improves accessibility of KakaoTalk for NVDA users.
-Specifically targets accessibility issues with lists (Contacts, Chats, Messages)."""),
+	addon_description=_("Browse chats and hear new messages in KakaoTalk for Windows with NVDA."),
 	# version
-	addon_version="0.1",
+	addon_version="0.3.0",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
-	addon_changelog=_("""Initial version.
-Basic App Module structure."""),
+	addon_changelog=_("""NVDA repeats less text in lists and tells you when you're in the message box.
+In the active chat, NVDA reads new messages that arrive one at a time and names some built-in emoticons.
+Press Alt+M to turn new message and typing announcements on or off.
+NVDA can announce voice and video calls. Press Alt+Shift+A in the incoming call window to try to answer.
+Typing announcements and call support are experimental."""),
 	# Author(s)
 	addon_author="VIPPotato",
 	# URL for the add-on documentation support
@@ -40,7 +42,7 @@ Basic App Module structure."""),
 	# Minimum NVDA version supported (e.g. "2019.3.0", minor version is optional)
 	addon_minimumNVDAVersion="2022.1",
 	# Last NVDA version supported/tested (e.g. "2024.4.0", ideally more recent than minimum version)
-	addon_lastTestedNVDAVersion="2026.4",
+	addon_lastTestedNVDAVersion="2026.2",
 	# Add-on update channel (default is None, denoting stable releases,
 	# and for development releases, use "dev".)
 	# Do not change unless you know what you are doing!
@@ -59,7 +61,7 @@ Basic App Module structure."""),
 # pythonSources = ["addon/globalPlugins/*.py"]
 # For more information on SCons Glob expressions please take a look at:
 # https://scons.org/doc/production/HTML/scons-user/apd.html
-pythonSources: list[str] = ["addon/appModules/*.py"]
+pythonSources: list[str] = ["addon/appModules/*.py", "addon/appModules/_kakao/*.py"]
 
 # Files that contain strings for translation. Usually your python sources
 i18nSources: list[str] = pythonSources + ["buildVars.py"]
@@ -68,7 +70,7 @@ i18nSources: list[str] = pythonSources + ["buildVars.py"]
 # Paths are relative to the addon directory, not to the root directory of your addon sources.
 # You can either list every file (using ""/") as a path separator,
 # or use glob expressions.
-excludedFiles: list[str] = []
+excludedFiles: list[str] = ["*.pyc", "*.pyo", "*.log", "AGENTS.md", "GEMINI.md", "CLAUDE.md"]
 
 # Base language for the NVDA add-on
 # If your add-on is written in a language other than english, modify this variable.
@@ -99,5 +101,14 @@ brailleTables: BrailleTables = {}
 # Each key is the name of the dictionary,
 # with keys inside recording the following attributes:
 # displayName (name of the speech dictionary shown to users and translatable),
-# mandatory (True when always enabled, False when not.
+# mandatory (True when always enabled, False when not).
 symbolDictionaries: SymbolDictionaries = {}
+
+# Custom speech dictionaries (distinct from symbol dictionaries above)
+# Speech dictionary files reside in the speechDicts folder and are named `name.dic`.
+# If your add-on includes custom speech (pronunciation) dictionaries (most will not), fill out this dictionary.
+# Each key is the name of the dictionary,
+# with keys inside recording the following attributes:
+# displayName (name of the speech dictionary shown to users and translatable),
+# mandatory (True when always enabled, False when not).
+speechDictionaries: SpeechDictionaries = {}

@@ -14,3 +14,46 @@ manifest.ini
 gha-creds-*.json
 GEMINI.md
 log.txt
+AGENTS.md
+.venv/
+
+# Local agent notebooks and workspaces (not add-on source).
+CLAUDE.md
+**/AGENTS.md
+**/GEMINI.md
+**/CLAUDE.md
+.claude/
+.codex/
+.hermes/
+.local/
+notes-history/
+project status.md
+todo.md
+
+# Generated inspection/decompilation data must stay outside addon/.
+/.refs/
+/decompiled/
+/decompilation/
+/research/
+/analysis/
+/evidence/
+/reference/
+/references/
+*.ghidra/
+*.gpr
+*.rep/
+*.i64
+*.idb
+*.log
+
+# Tool caches and build intermediates.
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/

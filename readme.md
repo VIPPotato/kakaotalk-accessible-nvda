@@ -1,67 +1,42 @@
-## Korean translation below (한국어 번역은 아래에 있습니다)
+# KakaoTalk Accessibility Enhancements for NVDA
 
-# KakaoTalk Accessible NVDA Add-on
+[한국어 안내](https://github.com/VIPPotato/kakaotalk-accessible-nvda/blob/master/addon/doc/ko/readme.md)
+
+## Disclaimer
+
+I developed this add-on with help from AI. I tested everything myself and use the add-on every day.
+
+## Mission
+
+I'm a blind tech enthusiast with many Korean friends. I made this add-on because I got tired of reaching for my phone just to reply to a KakaoTalk message while sitting at my PC.
+
+KakaoTalk is South Korea's most widely used messaging app. Friends make plans on it, classmates share assignments, and colleagues coordinate their work.
+
+KakaoTalk works well with screen readers on phones and Macs. On a phone, you can even hear descriptions of Kakao Friends emoticons. On Windows, just finding the right chat can be a struggle.
+
+I think it's unforgivable that Kakao leaves blind Windows users out of so many everyday conversations. My goal is to remove this barrier so blind people in Korea can read and reply on the computer they prefer.
 
 ## Overview
-This NVDA add-on improves the accessibility of the desktop version of KakaoTalk for screen reader users. It specifically addresses issues where lists (such as friends lists, chat lists, and message histories) are not properly readable or navigable using NVDA.
 
-## Features
-*   **Improved List Navigation**: Forces proper focus handling for KakaoTalk's custom list controls (`EVA_VH_ListControl_Dblclk`), ensuring that list items are correctly announced when navigating with arrow keys.
-*   **Focus Fixes**: Prevents focus from getting "stuck" on the parent container, ensuring the actual list items receive focus.
+Use the arrow keys to move through friends, chats and messages in KakaoTalk for Windows. NVDA reads the selected item and can name some built-in emoticons in messages.
+
+Turn on **Report dynamic content changes** in NVDA to hear new messages in the active chat. NVDA skips messages that arrive together or while you read the chat history. You may hear your own messages too.
+
+## Keyboard shortcuts
+
+- `Alt+M` turns new message and typing announcements on or off for this session.
+- `Alt+Shift+A` tries to answer a call when the incoming call window is active. The add-on never answers automatically.
+
+NVDA can also announce when someone is typing or calling. Typing alerts and call support are experimental.
 
 ## Installation
-1.  Download the latest release from the [Releases page](https://github.com/VIPPotato/kakaotalk-accessible-nvda/releases).
-2.  Open the downloaded `.nvda-addon` file.
-3.  Follow the prompts to install the add-on in NVDA.
-4.  Restart NVDA when prompted.
 
-## Usage
-Once installed, the add-on works automatically. When you navigate lists within KakaoTalk (e.g., the Friends list or Chat list), NVDA should now correctly announce the focused item.
+Download the `.nvda-addon` file from the [latest release](https://github.com/VIPPotato/kakaotalk-accessible-nvda/releases/latest). Open it and follow NVDA's instructions. Restart NVDA if prompted. Automatic announcements require Windows 10 version 1809 or later.
 
-## Development
-### Prerequisites
-*   Python 3.11 or later
-*   SCons (`pip install scons`)
+## How you can help
 
-### Building
-To build the add-on from source:
-1.  Clone the repository.
-2.  Run `scons` in the root directory.
-3.  The `.nvda-addon` package will be generated in the same directory.
+I can't make the emoticon picker or media player accessible through this add-on alone. If you struggle with KakaoTalk for Windows, please [tell Kakao support](https://cs.kakao.com/requests?service=8&locale=en) what you tried to do and what stopped you. I believe Kakao is more likely to listen if more of us speak up.
 
-## License
-This project is licensed under the GNU General Public License, version 2 or later. See `COPYING.txt` for details.
+If this add-on helps you, please consider a donation through [GitHub Sponsors](https://github.com/sponsors/VIPPotato) or [Buy Me a Coffee](https://buymeacoffee.com/potatophones). Thanks in advance!
 
----
-
-# 카카오톡 접근성 향상 NVDA 애드온
-
-## 개요
-이 NVDA 애드온은 화면 읽기 프로그램 사용자를 위해 카카오톡 데스크톱 앱의 접근성을 개선합니다. 특히 친구 목록, 채팅 목록, 메시지 기록과 같은 목록이 NVDA에서 제대로 읽히거나 탐색되지 않는 문제를 해결하는 데 초점을 맞춥니다.
-
-## 기능
-*   **목록 탐색 개선**: 카카오톡의 커스텀 목록 컨트롤(`EVA_VH_ListControl_Dblclk`)에서 포커스 처리를 보정하여, 방향키로 이동할 때 항목이 올바르게 읽히도록 합니다.
-*   **포커스 수정**: 포커스가 부모 컨테이너에 “고정”되는 현상을 방지하고, 실제 목록 항목이 포커스를 받도록 합니다.
-
-## 설치
-1.  [릴리스 페이지](https://github.com/VIPPotato/kakaotalk-accessible-nvda/releases)에서 최신 버전을 다운로드합니다.
-2.  다운로드한 `.nvda-addon` 파일을 엽니다.
-3.  NVDA 설치 안내에 따라 애드온을 설치합니다.
-4.  안내가 나오면 NVDA를 재시작합니다.
-
-## 사용 방법
-설치 후 애드온은 자동으로 동작합니다. 카카오톡 내의 목록(예: 친구 목록, 채팅 목록)을 탐색하면 NVDA가 현재 항목을 올바르게 읽어야 합니다.
-
-## 개발
-### 준비물
-*   Python 3.11 이상
-*   SCons (`pip install scons`)
-
-### 빌드
-소스에서 애드온을 빌드하려면:
-1.  이 저장소를 클론합니다.
-2.  루트 디렉터리에서 `scons`를 실행합니다.
-3.  같은 디렉터리에 `.nvda-addon` 패키지가 생성됩니다.
-
-## 라이선스
-이 프로젝트는 GNU General Public License 2 이상으로 배포됩니다. 자세한 내용은 `COPYING.txt`를 참고하세요.
+License: [GNU General Public License, version 2 or later](https://github.com/VIPPotato/kakaotalk-accessible-nvda/blob/master/COPYING.txt).
